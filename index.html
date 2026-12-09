@@ -39,7 +39,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;opacity:.9}
 .meta span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .top h1{margin:18px 0 6px;font-size:clamp(52px,15vw,72px);line-height:.9}
-.top h1 span{color:var(--yel)}
 .role{margin:0;font-size:16px;font-weight:600}
 .promise{margin:6px 0 0;font-size:15px;opacity:.9}
 .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
@@ -58,7 +57,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <header class="top">
   <div class="col">
     <div class="meta mono"><span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>ANKARA · ONLINE</span><span id="clock" aria-label="Ankara saati"></span></div>
-    <h1 class="disp">Alp Kaan<br><span>Erkul</span></h1>
+    <h1 class="disp">Alp Kaan<br>Erkul</h1>
     <p class="role">Mimar · BIM, metraj ve proje planlama</p>
     <p class="promise">Kariyere, BIM'e ve sektöre hazırlık.</p>
     <nav class="quick" aria-label="Hızlı iletişim">
@@ -69,8 +68,8 @@ button,input,select,textarea{font:inherit;color:inherit}
     </nav>
     <div class="doors">
       <a class="door" data-ev="ozel-ders" href="#ozel"><span><b class="disp">Özel ders</b><small>Kısa başvuru, sonra 30 dk ücretsiz tanışma görüşmesi</small></span><i aria-hidden="true">→</i></a>
-      <a class="door alt" data-ev="grup-dersleri" href="#grup"><span><b class="disp">Grup dersleri</b><small>Kamplar ve atölyeler için katılım formu</small></span><i aria-hidden="true">→</i></a>
-      <a class="door ghost" data-ev="ders-saati-al" id="dersLink" href="#" target="_blank" rel="noopener"><span><b class="disp">Ders saati al</b><small>Zaten öğrencimsen: 1, 2 ya da 3 saatlik ders</small></span><i aria-hidden="true">→</i></a>
+      <a class="door alt" data-ev="grup-dersleri" href="#grup"><span><b class="disp">Grup dersleri</b><small>Grup dersleri ve atölyeler için katılım formu</small></span><i aria-hidden="true">→</i></a>
+      <a class="door ghost" data-ev="ders-saati-al" id="dersLink" href="#" target="_blank" rel="noopener"><span><b class="disp">Ders saati al</b><small>Zaten öğrencimsen: 1, 1,5 ya da 2 saatlik ders</small></span><i aria-hidden="true">→</i></a>
     </div>
   </div>
 </header>
@@ -156,16 +155,17 @@ form{display:grid;gap:14px}
       <div class="f"><label for="o_mail">E-posta</label><input id="o_mail" name="email" type="email" autocomplete="email" required><small>Tanışma görüşmesinin linki bu adrese gelir.</small></div>
       <div class="two">
         <div class="f"><label for="o_konu">Konu</label><select id="o_konu" name="konu" required><option value="">Seç</option><option>Revit ve BIM</option><option>Metraj ve keşif</option><option>Hakediş</option><option>Excel ve VBA</option><option>İş programı (P6 / MS Project)</option><option>Yapay zekâ</option><option>AutoCAD / SketchUp</option><option>Portfolyo ve kariyer</option><option>Diğer</option></select></div>
-        <div class="f"><label for="o_durum">Durumun</label><select id="o_durum" name="durum" required><option value="">Seç</option><option>Öğrenci</option><option>Yeni mezun</option><option>Çalışıyorum</option><option>Firma adına</option></select></div>
+        <div class="f"><label for="o_durum">Durumun</label><select id="o_durum" name="durum" required><option value="">Seç</option><option>Öğrenci</option><option>Yeni mezun</option><option>Çalışıyorum</option><option>Firma adına</option><option>Diğer</option></select></div>
       </div>
       <div class="f"><label for="o_neden">Ne için ders istiyorsun?</label><textarea id="o_neden" name="neden" required placeholder="Örneğin: jüriye 3 hafta var, Revit'te paftalarımı toparlamam lazım."></textarea></div>
       <label class="chk"><input type="checkbox" name="kvkk" required><span>Bilgilerimin bu başvuruyu yanıtlamak için kullanılmasını kabul ediyorum. <a href="#kvkk">Aydınlatma metni</a></span></label>
+      <label class="chk"><input type="checkbox" name="bulten" value="evet"><span>Haftalık bültene de katılmak istiyorum: BIM, metraj ve kariyer üzerine kısa notlar, yeni grup ve atölye duyuruları. İstediğim zaman tek tıkla ayrılabilirim. <span style="color:var(--mut)">(isteğe bağlı)</span></span></label>
       <p class="err" id="ozelErr" role="alert"></p>
       <button class="send" type="submit">Başvuruyu gönder</button>
     </form>
     <div class="done" id="ozelDone" tabindex="-1">
       <h3>Başvurun alındı.</h3>
-      <p>Bilgiler e-postana da gönderildi. Şimdi 30 dakikalık ücretsiz tanışma görüşmesi için sana uygun saati seç.</p>
+      <p>Onay e-postası gönderildi. Şimdi 30 dakikalık ücretsiz tanışma görüşmesi için sana uygun saati seç.</p>
       <a class="cal" data-ev="takvimden-saat-sec" id="calLink" href="#" target="_blank" rel="noopener">Takvimden saat seç →</a>
             <p class="demo" id="ozelDemo" hidden>Önizleme modu: form henüz bir arka plana bağlı değil, bu yüzden gerçek bir gönderim yapılmadı.</p>
     </div>
@@ -176,7 +176,7 @@ form{display:grid;gap:14px}
   <div class="col">
     <p class="lab mono">GRUP DERSLERİ</p>
     <h2 class="disp">Gruba katıl</h2>
-    <p style="margin:0 0 16px;color:var(--mut)">Kamplar ve atölyeler 6–8 kişilik gruplarla yapılır. Formu doldur, yeni grup açıldığında ilk sen haber al.</p>
+    <p style="margin:0 0 16px;color:var(--mut)">Grup dersleri ve atölyeler 6–8 kişilik gruplarla yapılır. Formu doldur, yeni grup açıldığında ilk sen haber al.</p>
     <form id="grupForm" novalidate>
       <input type="hidden" name="tur" value="grup">
       <div class="hp" aria-hidden="true"><label for="g_web">Web sitesi</label><input id="g_web" name="website" tabindex="-1" autocomplete="off"></div>
@@ -185,13 +185,14 @@ form{display:grid;gap:14px}
         <div class="f"><label for="g_tel">Telefon</label><input id="g_tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required><small>Grup duyurusu WhatsApp'tan gelir.</small></div>
       </div>
       <div class="f"><label for="g_mail">E-posta</label><input id="g_mail" name="email" type="email" autocomplete="email" required></div>
-      <div class="f"><label for="g_grup">Hangi grup?</label><select id="g_grup" name="grup" required><option value="">Seç</option><option>Kış kampı: modelden hakedişe</option><option>Revit temel</option><option>Excel ile metraj, keşif ve hakediş</option><option>İş programı (P6)</option><option>Yapay zekâ ile çalışma düzeni</option><option>Fark etmez, hepsinden haberdar et</option></select></div>
+      <div class="f"><label for="g_grup">Hangi grup?</label><select id="g_grup" name="grup" required><option value="">Seç</option><option>Modelden hakedişe (yoğun atölye)</option><option>Revit temel</option><option>Excel ile metraj, keşif ve hakediş</option><option>İş programı (P6)</option><option>Yapay zekâ ile çalışma düzeni</option><option>Fark etmez, hepsinden haberdar et</option></select></div>
       <div class="two">
-        <div class="f"><label for="g_durum">Durumun</label><select id="g_durum" name="durum" required><option value="">Seç</option><option>Öğrenci</option><option>Yeni mezun</option><option>Çalışıyorum</option></select></div>
+        <div class="f"><label for="g_durum">Durumun</label><select id="g_durum" name="durum" required><option value="">Seç</option><option>Öğrenci</option><option>Yeni mezun</option><option>Çalışıyorum</option><option>Diğer</option></select></div>
         <div class="f"><label for="g_okul">Okul / bölüm veya firma</label><input id="g_okul" name="okul" placeholder="Örn. Gazi Mimarlık, 4. sınıf"></div>
       </div>
       <div class="f"><label for="g_sekil">Tercih</label><select id="g_sekil" name="sekil"><option>Fark etmez</option><option>Online</option><option>Yüz yüze (Ankara)</option></select></div>
       <label class="chk"><input type="checkbox" name="kvkk" required><span>Bilgilerimin grup duyuruları için kullanılmasını kabul ediyorum. <a href="#kvkk">Aydınlatma metni</a></span></label>
+      <label class="chk"><input type="checkbox" name="bulten" value="evet"><span>Haftalık bültene de katılmak istiyorum: BIM, metraj ve kariyer üzerine kısa notlar, yeni grup ve atölye duyuruları. İstediğim zaman tek tıkla ayrılabilirim. <span style="color:var(--mut)">(isteğe bağlı)</span></span></label>
       <p class="err" id="grupErr" role="alert"></p>
       <button class="send" type="submit">Listeye yaz</button>
     </form>
@@ -219,6 +220,7 @@ form{display:grid;gap:14px}
     <details class="kvkk">
       <summary>Kişisel verilerin korunması (KVKK) aydınlatma metni</summary>
       <p>Veri sorumlusu Alp Kaan Erkul'dur. Formlarda paylaştığın ad, e-posta, telefon, okul veya firma ve ders ihtiyacına dair bilgiler yalnızca başvurunu yanıtlamak, ders ve tanışma görüşmesi planlamak ve grup duyurularını iletmek için işlenir.</p>
+      <p>Bülten kutusunu ayrıca işaretlersen e-posta adresine ve adına haftalık bülten gönderilir. Bu isteğe bağlıdır; başvurunu etkilemez. Her bültenin altındaki bağlantıyla ya da bana yazarak istediğin zaman ayrılabilirsin.</p>
       <p>Bilgiler Google E-Tablolar'da saklanır, e-postalar Gmail üzerinden, randevular Cal.com üzerinden yönetilir. Bu hizmetlerin sunucuları yurt dışında olabilir. Bilgiler başka hiçbir amaçla kullanılmaz ve üçüncü kişilerle paylaşılmaz.</p>
       <p>Sayfanın nasıl kullanıldığını anlamak için anonim istatistik tutulur: hangi butona tıklandığı, ziyaretin nereden geldiği (örneğin Instagram) ve cihaz türü. Bu kayıtlar çerez kullanmaz ve ad, e-posta gibi kişisel bilgi içermez.</p>
       <p>Bilgilerinin silinmesini ya da düzeltilmesini istersen benkaanerkul@gmail.com adresine yazman yeterli.</p>
@@ -239,7 +241,7 @@ form{display:grid;gap:14px}
 const CONFIG = {
   endpoint: "https://script.google.com/macros/s/AKfycbwxHSYHtqwWy21D7wa1GdFsmwLZOZoPDfFHT8LtY7B1MAruVpNOoXS-4Sz61MXjYKYfRw/exec", // form arka planı
   cal: "https://cal.com/alp-kaan-erkul/tan%C4%B1sma-gorusmesi", // 30 dk ücretsiz tanışma
-  ders: "https://cal.com/alp-kaan-erkul/ozel-ders",                // ücretli ders: 1, 2 ya da 3 saat
+  ders: "https://cal.com/alp-kaan-erkul/ozel-ders",                // ücretli ders: 1, 1,5 ya da 2 saat
   whatsapp: "905395600889"
 };
 // ====================================================================
@@ -282,8 +284,20 @@ const calPath=u=>decodeURI(u.replace(/^https:\/\/cal\.com\//,'').split('?')[0]);
 (function(C,A,L){let p=function(a,ar){a.q.push(ar)};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===L){const api=function(){p(api,arguments)};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{origin:"https://cal.com"});
 Cal("ui",{layout:"month_view",hideEventTypeDetails:false});
-function openCal(url,config){try{Cal("modal",{calLink:calPath(url),config:Object.assign({layout:"month_view"},config||{})});olay('takvim-acildi',/ozel-ders/.test(url)?'ucretli-ders':'tanisma');return true}catch(e){return false}}
-let randevuSayildi=false;const randevu=()=>{if(!randevuSayildi){randevuSayildi=true;olay('randevu-alindi')}};
+let AKTIF='';
+function openCal(url,config){AKTIF=/ozel-ders/.test(url)?'ders':'tanisma';try{Cal("modal",{calLink:calPath(url),config:Object.assign({layout:"month_view"},config||{})});olay('takvim-acildi',/ozel-ders/.test(url)?'ucretli-ders':'tanisma');return true}catch(e){return false}}
+let randevuSayildi=false,BASVURU=null;const bildirildi={};
+// Saat seçilince: istatistik + 2. mail (ya da onay gerekmiyorsa 3. mail) için arka plana haber ver.
+const randevu=e=>{
+  if(!randevuSayildi){randevuSayildi=true;olay('randevu-alindi')}
+  const d=(e&&e.detail&&e.detail.data)||{},b=d.booking||{};
+  const st=d.startTime||b.startTime||d.date;
+  if(!st||!BASVURU||AKTIF!=='tanisma'||!CONFIG.endpoint)return;
+  const k=String(new Date(st).getTime());if(bildirildi[k])return;bildirildi[k]=1;
+  const status=d.status||b.status||(d.confirmed===false?'PENDING':d.confirmed===true?'ACCEPTED':'');
+  const body=JSON.stringify({tur:'randevu',email:BASVURU.email,startTime:st,endTime:d.endTime||b.endTime||'',status,uid:d.uid||b.uid||'',videoCallUrl:d.videoCallUrl||''});
+  try{fetch(CONFIG.endpoint,{method:'POST',mode:'no-cors',keepalive:true,body})}catch(err){}
+};
 try{Cal("on",{action:"bookingSuccessfulV2",callback:randevu});Cal("on",{action:"bookingSuccessful",callback:randevu})}catch(e){}
 const dersLink=document.getElementById('dersLink');dersLink.href=CONFIG.ders;
 dersLink.addEventListener('click',e=>{if(openCal(CONFIG.ders))e.preventDefault()});
@@ -295,7 +309,7 @@ tick();setInterval(tick,20000);
 const wa=document.getElementById('waLink');
 wa.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Merhaba Alp Kaan, ders hakkında bilgi almak istiyorum.');
 
-function data(form){const o={};new FormData(form).forEach((v,k)=>{o[k]=typeof v==='string'?v.trim():v});o.kvkk=form.kvkk.checked?'evet':'hayır';o.kaynak=KAYNAK;o.cihaz=CIHAZ;o.oturum=OTURUM;o.sayfa=location.href;return o}
+function data(form){const o={};new FormData(form).forEach((v,k)=>{o[k]=typeof v==='string'?v.trim():v});o.kvkk=form.kvkk.checked?'evet':'hayır';o.bulten=form.bulten&&form.bulten.checked?'evet':'hayır';o.kaynak=KAYNAK;o.cihaz=CIHAZ;o.oturum=OTURUM;o.sayfa=location.href;return o}
 function check(form,err){
   for(const el of form.querySelectorAll('[required]')){
     const bad=el.type==='checkbox'?!el.checked:!el.value.trim()||(el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
@@ -331,6 +345,7 @@ function wire(id,onDone){
   });
 }
 wire('ozel',p=>{
+  BASVURU={email:p.email};
   const u=CONFIG.cal+(CONFIG.cal.includes('?')?'&':'?')+'name='+encodeURIComponent(p.ad)+'&email='+encodeURIComponent(p.email)+'&notes='+encodeURIComponent(p.konu+': '+p.neden);
   document.getElementById('calLink').href=u;
   const steps=document.querySelectorAll('#ozelSteps li');steps[1].classList.add('on');
