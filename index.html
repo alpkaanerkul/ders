@@ -118,8 +118,10 @@ progress{width:100%;accent-color:var(--blue)}
 .top .wrap{max-width:1130px}
 .desk{display:grid;grid-template-columns:46fr 50fr;gap:7%;align-items:center;padding:24px 0 44px}
 .top .meta{border-bottom:1px solid #ffffff65;padding-bottom:15px;letter-spacing:.04em}
-.top h1{font-size:clamp(62px,6.9vw,104px);line-height:.86;letter-spacing:-.035em;word-spacing:0;margin:0 0 19px;font-family:Archivo,'Arial Black',Arial,sans-serif}
+.top h1{font-size:clamp(62px,6.9vw,104px);line-height:.86;letter-spacing:-.035em;word-spacing:.19em;margin:0 0 19px;font-family:Archivo,'Arial Black',Arial,sans-serif}
 .top h1 span{color:#ffda37}
+.desk>div:first-child{container-type:inline-size}
+.top h1.disp{font-size:min(17.4cqw,clamp(62px,6.9vw,104px))}
 .top .quick a{font-size:13px;min-height:41px;gap:5px}
 .top .quick svg{width:16px}
 .top .door{padding:14px 18px}
@@ -159,11 +161,11 @@ progress{width:100%;accent-color:var(--blue)}
 .rev:hover img{transform:translateY(-5px)}
 .rev b,.rev small{display:block}.rev small{color:#1438c5}
 @media(max-width:1020px){.top .quick{grid-template-columns:1fr 1fr}.desk{gap:5%}.paper{padding:10px}}
-@media(max-width:780px){.desk,.revs{grid-template-columns:1fr;gap:34px}.desk{max-width:535px;margin:auto;padding:22px 0 32px}.top .meta{font-size:10px;letter-spacing:0}.top h1{font-size:clamp(55px,15.5vw,78px)}.top .role{font-size:15px}.top .promise{font-size:14px}.paper{width:97%;margin:auto;transform:rotate(1.4deg)}.paper strong{font-size:22px}.paper small{font-size:12px}.trail{display:grid;grid-template-columns:1fr 1fr;gap:12px}.top .door{padding:12px}.top .door b{font-size:18px}.ctr button{width:35px;height:35px}.top .quick a{min-height:44px}.top{padding-top:16px}}
+@media(max-width:780px){.desk,.revs{grid-template-columns:1fr;gap:34px}.desk{max-width:535px;margin:auto;padding:22px 0 32px}.top .meta{font-size:10px;letter-spacing:0}.top h1.disp{font-size:min(17.4cqw,15.5vw,78px)}.top .role{font-size:15px}.top .promise{font-size:14px}.paper{width:97%;margin:auto;transform:rotate(1.4deg)}.paper strong{font-size:22px}.paper small{font-size:12px}.trail{display:grid;grid-template-columns:1fr 1fr;gap:12px}.top .door{padding:12px}.top .door b{font-size:18px}.ctr button{width:35px;height:35px}.top .quick a{min-height:44px}.top{padding-top:16px}}
 </style><header class="top">
   <div class="wrap">
     <div class="meta mono"><span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>ANKARA · ONLINE</span><span id="clock" aria-label="Ankara saati"></span></div>
-    <div class="desk"><div><h1 class="disp">Alp Kaan<br>Erkul<span>.</span></h1>
+    <div class="desk"><div><h1 class="disp">Alp&nbsp;Kaan<br>Erkul<span>.</span></h1>
     <p class="role">Mimar · BIM, metraj ve proje planlama</p>
     <p class="promise">Kendi projenle gel, takıldığın yeri birlikte çözelim.</p>
     <nav class="quick" aria-label="Hızlı iletişim">
